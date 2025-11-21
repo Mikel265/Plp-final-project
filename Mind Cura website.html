@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mind Cura - Mental Health Support</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #159895;
+            --primary-dark: #0f6b6d;
+            --primary-light: #32a19d;
+            --secondary-color: #f8f9fa;
+            --text-dark: #2d3748;
+            --text-light: #718096;
+            --success-color: #38a169;
+            --warning-color: #d69e2e;
+            --danger-color: #e53e3e;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07), 0 0 0 1px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1), 0 6px 10px rgba(0, 0, 0, 0.1);
+            --gradient-primary: linear-gradient(135deg, #159895 0%, #32a19d 100%);
+            --gradient-hero: linear-gradient(135deg, #0f4c75 0%, #159895 50%, #32a19d 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            scroll-behavior: smooth;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .animate-on-scroll.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color) !important;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .navbar-brand .brand-icon {
+            font-size: 2rem;
+            animation: pulse 2s infinite;
+        }
+
+        .navbar-nav .nav-link {
+            font-weight: 500;
+            color: var(--text-dark) !important;
+            padding: 0.5rem 1rem !important;
+            margin: 0 0.25rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover {
+            background: var(--primary-color);
+            color: white !important;
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            border: none;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            background: var(--primary-dark);
+        }
+
+        .btn-outline-primary {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-primary:hover {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: var(--gradient-hero);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="a" cx="50%" cy="50%"><stop offset="0%" style="stop-color:rgba(255,255,255,0.1)"/><stop offset="100%" style="stop-color:rgba(255,255,255,0)"/></radialGradient></defs><circle cx="200" cy="300" r="100" fill="url(%23a)"/><circle cx="700" cy="200" r="150" fill="url(%23a)"/><circle cx="400" cy="700" r="120" fill="url(%23a)"/></svg>');
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease-out;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            line-height: 1.6;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+
+        .stats-floating {
+            position: absolute;
+            right: 10%;
+            top: 50%;
+            transform: translateY(-50%);
+            display: grid;
+            gap: 2rem;
+            animation: slideInRight 1s ease-out 0.8s both;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 1rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: white;
+            display: block;
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        /* Section Styles */
+        .section-padding {
+            padding: 6rem 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 4rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Feature Cards */
+        .feature-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 2.5rem 2rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-primary);
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        .feature-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .feature-description {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Service Cards */
+        .service-card {
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .service-image {
+            height: 200px;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .service-body {
+            padding: 2rem;
+        }
+
+        .service-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .service-description {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .service-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .service-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .service-duration {
+            font-size: 0.875rem;
+            color: var(--text-light);
+        }
+
+        /* About Section */
+        .about-section {
+            background: var(--secondary-color);
+        }
+
+        .about-image-wrapper {
+            position: relative;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .about-image-wrapper img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        .founder-badge {
+            position: absolute;
+            bottom: 1rem;
+            left: 1rem;
+            right: 1rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 2rem 1.5rem 1.5rem;
+            border-radius: 0.5rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .founder-title {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        /* Mission Vision Cards */
+        .mission-vision-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: var(--shadow-sm);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .mission-vision-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .mission-vision-text {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* Testimonials */
+        .testimonial-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            height: 100%;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--primary-color);
+            position: absolute;
+            top: 1rem;
+            left: 2rem;
+            opacity: 0.3;
+            font-family: serif;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1.25rem;
+        }
+
+        .testimonial-name {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .testimonial-role {
+            font-size: 0.875rem;
+            color: var(--text-light);
+        }
+
+        /* Booking Section */
+        .booking-section {
+            background: var(--gradient-hero);
+            color: white;
+        }
+
+        .booking-form {
+            background: white;
+            border-radius: 1rem;
+            padding: 3rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .form-control {
+            border: 2px solid var(--border-color);
+            border-radius: 0.5rem;
+            padding: 0.75rem 1rem;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(21, 152, 149, 0.25);
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Payment Info */
+        .payment-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin: 2rem 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .payment-method {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin: 1rem 0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Chatbot */
+        .chatbot-widget {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 1000;
+        }
+
+        .chatbot-toggle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .chatbot-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .chatbot-window {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 350px;
+            height: 500px;
+            background: white;
+            border-radius: 1rem;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            animation: zoomIn 0.3s ease-out;
+        }
+
+        .chat-header {
+            background: var(--gradient-primary);
+            padding: 1rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+            background: #f8f9fa;
+        }
+
+        .chat-input-area {
+            padding: 1rem;
+            border-top: 1px solid var(--border-color);
+            background: white;
+        }
+
+        .quick-reply {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 1rem;
+            margin: 0.25rem;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quick-reply:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.125rem;
+            }
+
+            .stats-floating {
+                position: static;
+                transform: none;
+                margin-top: 3rem;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+
+            .stat-card {
+                padding: 2rem 1.5rem;
+                min-height: 120px;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .stat-label {
+                font-size: 0.8rem;
+            }
+
+            .section-padding {
+                padding: 4rem 0;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .chatbot-window {
+                width: calc(100vw - 2rem);
+                right: 1rem;
+                left: 1rem;
+            }
+        }
+
+        /* Loading Animation */
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Counter Animation */
+        .counter {
+            transition: all 2s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <span class="brand-icon">🧠</span>
+                Mind Cura
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#testimonials">Testimonials</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#booking">Book Session</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showAuth('login')">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-primary ms-2" href="#" onclick="showAuth('signup')">Sign Up</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <div class="hero-content">
+                        <div class="hero-badge">
+                            <i class="bi bi-heart-pulse me-2"></i>
+                            Welcome to Mental Wellness
+                        </div>
+                        <h1 class="hero-title">Transform Your Mental Health Journey</h1>
+                        <p class="hero-subtitle">
+                            Welcome to MindCura — where every mind finds care and calm.
+                        </p>
+                        <div class="hero-buttons">
+                            <a href="#booking" class="btn btn-primary btn-lg">
+                                <i class="bi bi-calendar-check me-2"></i>
+                                Book a Session
+                            </a>
+                            <a href="#services" class="btn btn-outline-light btn-lg">
+                                <i class="bi bi-arrow-right me-2"></i>
+                                Explore Services
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section-padding" id="features">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 animate-on-scroll">
+                    <h2 class="section-title">Why Choose Mind Cura?</h2>
+                    <p class="section-subtitle">Experience the perfect blend of professional expertise and genuine compassion in your mental health journey</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4 animate-on-scroll">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-shield-check text-white"></i>
+                        </div>
+                        <h3 class="feature-title">100% Confidential</h3>
+                        <p class="feature-description">Your privacy is our priority. All sessions are completely confidential and secure, providing you with a safe space to heal.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 animate-on-scroll">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-award text-white"></i>
+                        </div>
+                        <h3 class="feature-title">Licensed Professionals</h3>
+                        <p class="feature-description">Work with certified therapists who specialize in depression, anxiety, and mental wellness with proven track records.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 animate-on-scroll">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-clock text-white"></i>
+                        </div>
+                        <h3 class="feature-title">Flexible Sessions</h3>
+                        <p class="feature-description">Choose between online and in-person therapy options that fit your schedule and comfort level perfectly.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section-padding bg-light" id="services">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 animate-on-scroll">
+                    <h2 class="section-title">Our Therapy Services</h2>
+                    <p class="section-subtitle">Personalized treatment plans tailored to your unique mental health needs and goals</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6 animate-on-scroll">
+                    <div class="service-card">
+                        <div class="service-image">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&h=600&fit=crop" alt="Depression Therapy">
+                        </div>
+                        <div class="service-body">
+                            <h3 class="service-title">Depression Therapy</h3>
+                            <p class="service-description">Evidence-based approaches to help you overcome depression and rediscover joy in life through personalized treatment plans.</p>
+                            <div class="service-footer">
+                                <div>
+                                    <div class="service-price">$75</div>
+                                    <div class="service-duration">per 60-min session</div>
+                                </div>
+                                <a href="#booking" class="btn btn-primary">Book Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 animate-on-scroll">
+                    <div class="service-card">
+                        <div class="service-image">
+                            <img src="https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=800&h=600&fit=crop" alt="Anxiety Management">
+                        </div>
+                        <div class="service-body">
+                            <h3 class="service-title">Anxiety Management</h3>
+                            <p class="service-description">Learn effective coping strategies to manage anxiety and regain control of your life with proven techniques.</p>
+                            <div class="service-footer">
+                                <div>
+                                    <div class="service-price">$75</div>
+                                    <div class="service-duration">per 60-min session</div>
+                                </div>
+                                <a href="#booking" class="btn btn-primary">Book Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 animate-on-scroll">
+                    <div class="service-card">
+                        <div class="service-image">
+                            <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&h=600&fit=crop" alt="Stress & Trauma">
+                        </div>
+                        <div class="service-body">
+                            <h3 class="service-title">Stress & Trauma</h3>
+                            <p class="service-description">Safe space to process trauma and develop healthy stress management techniques for lasting recovery.</p>
+                            <div class="service-footer">
+                                <div>
+                                    <div class="service-price">$80</div>
+                                    <div class="service-duration">per 60-min session</div>
+                                </div>
+                                <a href="#booking" class="btn btn-primary">Book Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 animate-on-scroll">
+                    <div class="service-card">
+                        <div class="service-image">
+                            <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&h=600&fit=crop" alt="Relationship Counseling">
+                        </div>
+                        <div class="service-body">
+                            <h3 class="service-title">Relationship Counseling</h3>
+                            <p class="service-description">Strengthen your relationships through improved communication and understanding with expert guidance.</p>
+                            <div class="service-footer">
+                                <div>
+                                    <div class="service-price">$100</div>
+                                    <div class="service-duration">per 75-min session</div>
+                                </div>
+                                <a href="#booking" class="btn btn-primary">Book Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 animate-on-scroll">
+                    <div class="service-card">
+                        <div class="service-image">
+                            <img src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=800&h=600&fit=crop" alt="Personal Growth">
+                        </div>
+                        <div class="service-body">
+                            <h3 class="service-title">Personal Growth</h3>
+                            <p class="service-description">Build self-awareness, confidence, and resilience for a more fulfilling and meaningful life journey.</p>
+                            <div class="service-footer">
+                                <div>
+                                    <div class="service-price">$70</div>
+                                    <div class="service-duration">per 60-min session</div>
+                                </div>
+                                <a href="#booking" class="btn btn-primary">Book Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 animate-on-scroll">
+                    <div class="service-card">
+                        <div class="service-image">
+                            <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800&h=600&fit=crop" alt="Family Therapy">
+                        </div>
+                        <div class="service-body">
+                            <h3 class="service-title">Family Therapy</h3>
+                            <p class="service-description">Resolve conflicts and strengthen family bonds through guided therapy sessions with proven methodologies.</p>
+                            <div class="service-footer">
+                                <div>
+                                    <div class="service-price">$120</div>
+                                    <div class="service-duration">per 90-min session</div>
+                                </div>
+                                <a href="#booking" class="btn btn-primary">Book Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section-padding about-section" id="about">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 animate-on-scroll">
+                    <h2 class="section-title text-start">About Mind Cura</h2>
+                    <p class="mb-4">Welcome to MindCura — where every mind finds care and calm. Born from the Latin word "cura," meaning care and healing, MindCura stands for "care for the mind." It embodies our belief that true wellness begins when compassion and science work hand in hand.</p>
+                    <p class="mb-4">We're more than just a mental health initiative — we're a community of care, built to support individuals through professional guidance, emotional connection, and peer empowerment.</p>
+                    <p class="mb-4">At MindCura, we see mental health not as a label, but as a journey — one that deserves understanding, respect, and hope. Our mission is simple yet powerful: to make healing accessible, to end the stigma, and to help every person rediscover peace, confidence, and purpose within themselves.</p>
+                    
+                    <div class="mission-vision-card">
+                        <h3 class="mission-vision-title">
+                            <i class="bi bi-bullseye text-primary"></i>
+                            Our Mission
+                        </h3>
+                        <p class="mission-vision-text">To provide a trusted platform that bridges professional mental health care with community support — promoting healing, awareness, and hope for everyone facing mental health challenges.</p>
+                    </div>
+                    
+                    <div class="mission-vision-card">
+                        <h3 class="mission-vision-title">
+                            <i class="bi bi-eye text-primary"></i>
+                            Our Vision
+                        </h3>
+                        <p class="mission-vision-text">A world where mental health care is embraced with compassion, understanding, and unity.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6 animate-on-scroll">
+                    <div class="about-image-wrapper">
+                        <img src="https://i.postimg.cc/fbwBF9cD/DSC-1712.jpg" alt="Founder" class="img-fluid">
+                        <div class="founder-badge">
+                            <h3 class="founder-title">Michael Nduungu, Founder</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section-padding" id="testimonials">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 animate-on-scroll">
+                    <h2 class="section-title">What Our Clients Say</h2>
+                    <p class="section-subtitle">Real stories from people who have transformed their lives with Mind Cura</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 animate-on-scroll">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"Mind Cura helped me through my darkest days. The therapist was understanding, professional, and truly cared about my progress. I'm now in a much better place mentally."</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">S</div>
+                            <div>
+                                <div class="testimonial-name">Sarah M.</div>
+                                <div class="testimonial-role">Depression Recovery</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 animate-on-scroll">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"The anxiety management techniques I learned here have been life-changing. I finally feel like I have control over my thoughts and emotions again."</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">J</div>
+                            <div>
+                                <div class="testimonial-name">James K.</div>
+                                <div class="testimonial-role">Anxiety Management</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 animate-on-scroll">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"Finding the right therapist can be challenging, but Mind Cura made it easy. The online sessions were convenient and just as effective as in-person therapy."</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">M</div>
+                            <div>
+                                <div class="testimonial-name">Maria R.</div>
+                                <div class="testimonial-role">Online Therapy Client</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section class="booking-section section-padding" id="booking">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 animate-on-scroll text-center mb-5">
+                    <h2 class="section-title text-white">Book Your Session</h2>
+                    <p class="section-subtitle text-white mb-4">Take the first step towards better mental health today</p>
+                    
+                    <button class="btn btn-outline-light btn-lg mb-4" onclick="togglePaymentInfo()">
+                        <i class="bi bi-credit-card me-2"></i>
+                        <span id="paymentToggleText">View Payment Information</span>
+                    </button>
+                    
+                    <div class="payment-card" id="paymentInfo" style="display: none;">
+                        <h3 class="text-white mb-3">
+                            <i class="bi bi-credit-card me-2"></i>
+                            Payment Information
+                        </h3>
+                        <p class="text-white mb-4">We accept secure payments through <strong>AirTM</strong> and <strong>PayPal</strong>, making it easy to pay from anywhere in the world.</p>
+                        
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="payment-method">
+                                    <h4 class="text-white h5 mb-2">
+                                        <i class="bi bi-wallet2 me-2"></i>
+                                        AirTM Payment
+                                    </h4>
+                                    <p class="text-white mb-0">
+                                        <strong>Email:</strong> 
+                                        <a href="mailto:mikelndungu263@gmail.com" class="text-white text-decoration-underline">mikelndungu263@gmail.com</a>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="payment-method">
+                                    <h4 class="text-white h5 mb-2">
+                                        <i class="bi bi-paypal me-2"></i>
+                                        PayPal Payment
+                                    </h4>
+                                    <p class="text-white mb-0">
+                                        <strong>Email:</strong> 
+                                        <a href="mailto:mikelndungu263@gmail.com" class="text-white text-decoration-underline">mikelndungu263@gmail.com</a>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="alert alert-light mt-4" role="alert">
+                            <i class="bi bi-info-circle me-2"></i>
+                            <strong>How it works:</strong> Fill out the form below → Submit your request → Send payment to <strong>mikelndungu263@gmail.com</strong> → Receive confirmation → Session scheduled!
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="booking-form animate-on-scroll">
+                        <form id="bookingForm">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="name" class="form-label">Full Name *</label>
+                                    <input type="text" class="form-control" id="name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label">Email Address *</label>
+                                    <input type="email" class="form-control" id="email" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="phone" class="form-label">Phone Number *</label>
+                                    <input type="tel" class="form-control" id="phone" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="service" class="form-label">Service Type *</label>
+                                    <select class="form-control" id="service" required>
+                                        <option value="">Select a service</option>
+                                        <option value="depression">Depression Therapy - $75</option>
+                                        <option value="anxiety">Anxiety Management - $75</option>
+                                        <option value="trauma">Stress & Trauma - $80</option>
+                                        <option value="relationship">Relationship Counseling - $100</option>
+                                        <option value="growth">Personal Growth - $70</option>
+                                        <option value="family">Family Therapy - $120</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="sessionType" class="form-label">Session Preference *</label>
+                                    <select class="form-control" id="sessionType" required>
+                                        <option value="">Select session type</option>
+                                        <option value="online">Online (Video Call)</option>
+                                        <option value="inperson">In-Person</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="date" class="form-label">Preferred Date *</label>
+                                    <input type="date" class="form-control" id="date" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="time" class="form-label">Preferred Time *</label>
+                                    <select class="form-control" id="time" required>
+                                        <option value="">Select a time</option>
+                                        <option value="09:00">9:00 AM</option>
+                                        <option value="10:00">10:00 AM</option>
+                                        <option value="11:00">11:00 AM</option>
+                                        <option value="12:00">12:00 PM</option>
+                                        <option value="13:00">1:00 PM</option>
+                                        <option value="14:00">2:00 PM</option>
+                                        <option value="15:00">3:00 PM</option>
+                                        <option value="16:00">4:00 PM</option>
+                                        <option value="17:00">5:00 PM</option>
+                                        <option value="18:00">6:00 PM</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label for="message" class="form-label">Additional Information (Optional)</label>
+                                    <textarea class="form-control" id="message" rows="4" placeholder="Tell us about your goals or any specific concerns you'd like to address..."></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary btn-lg w-100">
+                                        <span class="btn-text">
+                                            <i class="bi bi-calendar-check me-2"></i>
+                                            Submit Booking Request
+                                        </span>
+                                        <span class="btn-loading" style="display: none;">
+                                            <span class="loading-spinner me-2"></span>
+                                            Processing...
+                                        </span>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Auth Sections -->
+    <div id="authModal" class="modal fade" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="authModalTitle">Login</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Login Form -->
+                    <div id="loginSection">
+                        <form id="loginForm">
+                            <div class="mb-3">
+                                <label for="loginEmail" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="loginEmail" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="loginPassword" class="form-label">Password</label>
+                                <input type="password" class="form-control" id="loginPassword" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100 mb-3">Login</button>
+                            
+                            <div class="text-center mb-3">
+                                <div class="d-flex align-items-center">
+                                    <hr class="flex-grow-1">
+                                    <span class="px-3 text-muted">OR</span>
+                                    <hr class="flex-grow-1">
+                                </div>
+                            </div>
+                            
+                            <button type="button" class="btn btn-outline-primary w-100 mb-3" onclick="googleAuth('login')">
+                                <i class="bi bi-google me-2"></i>
+                                Continue with Google
+                            </button>
+                            
+                            <div class="text-center">
+                                <span class="text-muted">Don't have an account? </span>
+                                <a href="#" onclick="switchAuth('signup')">Sign up here</a>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Signup Form -->
+                    <div id="signupSection" style="display: none;">
+                        <form id="signupForm">
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label for="signupName" class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" id="signupName" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="signupEmail" class="form-label">Email Address</label>
+                                    <input type="email" class="form-control" id="signupEmail" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="signupPhone" class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" id="signupPhone" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="signupPassword" class="form-label">Password</label>
+                                    <input type="password" class="form-control" id="signupPassword" required minlength="8">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="confirmPassword" class="form-label">Confirm Password</label>
+                                    <input type="password" class="form-control" id="confirmPassword" required>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                                        <label class="form-check-label" for="agreeTerms">
+                                            I agree to the Terms of Service and Privacy Policy
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary w-100 mb-3">Create Account</button>
+                                </div>
+                            </div>
+                            
+                            <div class="text-center mb-3">
+                                <div class="d-flex align-items-center">
+                                    <hr class="flex-grow-1">
+                                    <span class="px-3 text-muted">OR</span>
+                                    <hr class="flex-grow-1">
+                                </div>
+                            </div>
+                            
+                            <button type="button" class="btn btn-outline-primary w-100 mb-3" onclick="googleAuth('signup')">
+                                <i class="bi bi-google me-2"></i>
+                                Sign up with Google
+                            </button>
+                            
+                            <div class="text-center">
+                                <span class="text-muted">Already have an account? </span>
+                                <a href="#" onclick="switchAuth('login')">Login here</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="text-center">
+                <div class="mb-3">
+                    <span class="h5 text-white">🧠 Mind Cura</span>
+                </div>
+                <p class="mb-2">&copy; 2025 Mind Cura. All rights reserved.</p>
+                <p class="text-light">Professional mental health support for depression, anxiety, and wellness.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chatbot Widget -->
+    <div class="chatbot-widget">
+        <button class="chatbot-toggle" onclick="toggleChat()">
+            <i class="bi bi-chat-dots"></i>
+        </button>
+        
+        <div class="chatbot-window" id="chatWindow">
+            <div class="chat-header">
+                <div class="d-flex align-items-center">
+                    <div class="me-3">
+                        <i class="bi bi-robot fs-3"></i>
+                    </div>
+                    <div>
+                        <div class="fw-bold">Cura</div>
+                        <small class="opacity-75">Online • Here to help</small>
+                    </div>
+                </div>
+                <button class="btn btn-sm text-white" onclick="toggleChat()">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                <div class="mb-3">
+                    <div class="d-flex align-items-start">
+                        <div class="bg-primary rounded-circle p-2 me-2">
+                            <i class="bi bi-robot text-white"></i>
+                        </div>
+                        <div class="bg-white rounded-3 p-3 shadow-sm">
+                            <p class="mb-2">Hello! I'm your Mind Cura assistant. How can I help you today?</p>
+                            <div class="d-flex flex-wrap gap-1">
+                                <button class="quick-reply" onclick="sendQuickReply('I want to book a session')">📅 Book a session</button>
+                                <button class="quick-reply" onclick="sendQuickReply('Tell me about your services')">ℹ️ Learn about services</button>
+                                <button class="quick-reply" onclick="sendQuickReply('What are your payment options?')">💳 Payment options</button>
+                                <button class="quick-reply" onclick="sendQuickReply('I need help with something else')">❓ Other questions</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chat-input-area">
+                <form id="chatForm" onsubmit="sendMessage(event)">
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="chatInput" placeholder="Type your message...">
+                        <button class="btn btn-primary" type="submit">
+                            <i class="bi bi-send"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Counter animation
+        function animateCounters() {
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-count'));
+                const duration = 2000;
+                const step = target / (duration / 16);
+                let current = 0;
+                
+                const timer = setInterval(() => {
+                    current += step;
+                    counter.textContent = Math.floor(current);
+                    
+                    if (current >= target) {
+                        counter.textContent = target;
+                        clearInterval(timer);
+                    }
+                }, 16);
+            });
+        }
+
+        // Start counter animation when stats are visible
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    statsObserver.disconnect();
+                }
+            });
+        });
+
+        const statsElement = document.querySelector('.stats-floating');
+        if (statsElement) {
+            statsObserver.observe(statsElement);
+        }
+
+        // Payment info toggle
+        function togglePaymentInfo() {
+            const paymentInfo = document.getElementById('paymentInfo');
+            const toggleText = document.getElementById('paymentToggleText');
+            
+            if (paymentInfo.style.display === 'none') {
+                paymentInfo.style.display = 'block';
+                toggleText.textContent = 'Hide Payment Information';
+            } else {
+                paymentInfo.style.display = 'none';
+                toggleText.textContent = 'View Payment Information';
+            }
+        }
+
+        // Auth functions
+        function showAuth(type) {
+            const modal = new bootstrap.Modal(document.getElementById('authModal'));
+            switchAuth(type);
+            modal.show();
+        }
+
+        function switchAuth(type) {
+            const loginSection = document.getElementById('loginSection');
+            const signupSection = document.getElementById('signupSection');
+            const modalTitle = document.getElementById('authModalTitle');
+            
+            if (type === 'login') {
+                loginSection.style.display = 'block';
+                signupSection.style.display = 'none';
+                modalTitle.textContent = 'Login to Your Account';
+            } else {
+                loginSection.style.display = 'none';
+                signupSection.style.display = 'block';
+                modalTitle.textContent = 'Create Your Account';
+            }
+        }
+
+        function googleAuth(type) {
+            const action = type === 'login' ? 'login' : 'create an account';
+            alert(`Google ${type} integration would connect here.\n\nThis would redirect to Google OAuth to ${action} using your Google credentials.`);
+        }
+
+        // Form handlers
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Login functionality would authenticate with server.\n\nDemo: Login successful!');
+            bootstrap.Modal.getInstance(document.getElementById('authModal')).hide();
+        });
+
+        document.getElementById('signupForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            
+            alert('Account created successfully!\n\nWelcome to Mind Cura!');
+            bootstrap.Modal.getInstance(document.getElementById('authModal')).hide();
+        });
+
+        document.getElementById('bookingForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const btn = e.target.querySelector('button[type="submit"]');
+            const btnText = btn.querySelector('.btn-text');
+            const btnLoading = btn.querySelector('.btn-loading');
+            
+            btnText.style.display = 'none';
+            btnLoading.style.display = 'inline-flex';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                alert('Booking request submitted successfully!\n\nYou will receive payment instructions via email shortly.\n\nYour session will be confirmed once payment is received.');
+                
+                btnText.style.display = 'inline-flex';
+                btnLoading.style.display = 'none';
+                btn.disabled = false;
+                
+                document.getElementById('bookingForm').reset();
+            }, 2000);
+        });
+
+        // Set minimum date for booking
+        document.getElementById('date').setAttribute('min', new Date().toISOString().split('T')[0]);
+
+        // Chatbot functions
+        function toggleChat() {
+            const chatWindow = document.getElementById('chatWindow');
+            if (chatWindow.style.display === 'flex') {
+                chatWindow.style.display = 'none';
+            } else {
+                chatWindow.style.display = 'flex';
+            }
+        }
+
+        function sendMessage(event) {
+            event.preventDefault();
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (message) {
+                addChatMessage(message, 'user');
+                input.value = '';
+                
+                setTimeout(() => {
+                    const response = getBotResponse(message);
+                    addChatMessage(response, 'bot');
+                }, 800);
+            }
+        }
+
+        function sendQuickReply(message) {
+            addChatMessage(message, 'user');
+            setTimeout(() => {
+                const response = getBotResponse(message);
+                addChatMessage(response, 'bot');
+            }, 800);
+        }
+
+        function addChatMessage(message, sender) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'mb-3';
+            
+            if (sender === 'user') {
+                messageDiv.innerHTML = `
+                    <div class="d-flex justify-content-end">
+                        <div class="bg-primary text-white rounded-3 p-3 shadow-sm" style="max-width: 80%;">
+                            ${message}
+                        </div>
+                    </div>
+                `;
+            } else {
+                messageDiv.innerHTML = `
+                    <div class="d-flex align-items-start">
+                        <div class="bg-primary rounded-circle p-2 me-2">
+                            <i class="bi bi-robot text-white"></i>
+                        </div>
+                        <div class="bg-white rounded-3 p-3 shadow-sm" style="max-width: 80%;">
+                            ${message}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function getBotResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            if (lowerMessage.includes('book') || lowerMessage.includes('session')) {
+                return "Great! I can help you book a session. Please visit our <a href='#booking' class='text-primary'>booking section</a> to select your service, date, and time. We offer both online and in-person sessions.";
+            } else if (lowerMessage.includes('service') || lowerMessage.includes('therapy')) {
+                return "We offer comprehensive therapy services:<br>• Depression Therapy ($75)<br>• Anxiety Management ($75)<br>• Stress & Trauma ($80)<br>• Relationship Counseling ($100)<br>• Personal Growth ($70)<br>• Family Therapy ($120)<br><br>Which service interests you?";
+            } else if (lowerMessage.includes('payment') || lowerMessage.includes('pay')) {
+                return "We accept payments through AirTM and PayPal. Send payment to <strong>mikelndungu263@gmail.com</strong> after booking. Your session is confirmed once payment is received.";
+            } else if (lowerMessage.includes('online') || lowerMessage.includes('video')) {
+                return "Yes! We offer convenient online therapy sessions via video call. They're just as effective as in-person sessions and can be done from the comfort of your home.";
+            } else {
+                return "Thank you for your message! For specific questions, please feel free to <a href='#booking' class='text-primary'>contact us</a> or book a consultation. Our licensed therapists are here to support your mental health journey.";
+            }
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
